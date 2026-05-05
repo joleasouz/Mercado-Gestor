@@ -15,25 +15,25 @@ public class GestorEstoque {
             System.out.println("0. Sair");
             System.out.print("Escolha: ");
             opcao = leitor.nextInt();
-            leitor.nextLine(); // Limpar buffer
+            leitor.nextLine();
 
             switch (opcao) {
                 case 1:
-                    System.out.println("--- CADASTRAR PRODUTOS ---");
+                    System.out.println("\n--- CADASTRAR PRODUTOS ---");
 
                     System.out.print("Nome do produto: ");
                     String nomeAdicionar = leitor.nextLine();
 
-                    if(estoque.contains(nomeAdicionar)){
+                    if(estoque.contains(nomeAdicionar.toUpperCase())){
                         System.out.println("Produto já cadastrado!");
                     }else{
-                        estoque.add(nomeAdicionar);
+                        estoque.add(nomeAdicionar.toUpperCase());
                         System.out.println("Produto adicionado!");
                     }
 
                     break;
                 case 2:
-                    System.out.println("--- LISTA DE PROFUTOS ---");
+                    System.out.println("\n--- LISTA DE PROFUTOS ---");
 
                     if (estoque.isEmpty()) {
                         System.out.println("Estoque vazio");
@@ -49,11 +49,11 @@ public class GestorEstoque {
 
                     break;
                 case 3:
-                    System.out.println("--- REMOVER PRODUTOS ---");
+                    System.out.println("\n--- REMOVER PRODUTOS ---");
                     System.out.print("Nome do produto: ");
                     String nomeRemover = leitor.nextLine();
-                    if(estoque.contains(nomeRemover)) {
-                        estoque.remove(nomeRemover);
+                    if(estoque.contains(nomeRemover.toUpperCase())) {
+                        estoque.remove(nomeRemover.toUpperCase());
                         System.out.println("Produto removido.");
                     }else{
                         System.out.println("Produto não encontrado.");
@@ -61,12 +61,12 @@ public class GestorEstoque {
 
                     break;
                 case 4:
-                    System.out.println("--- BUSCAR PRODUTOS ---");
+                    System.out.println("\n--- BUSCAR PRODUTOS ---");
 
                     System.out.print("Nome do produto: ");
                     String nomeBuscar = leitor.nextLine();
 
-                    int indice = estoque.indexOf(nomeBuscar);
+                    int indice = estoque.indexOf(nomeBuscar.toUpperCase());
                     if(indice != -1) {
                         System.out.println("Produto encontrado na posição " + (indice + 1) + ".");
                     }else{
@@ -75,10 +75,10 @@ public class GestorEstoque {
 
                     break;
                 case 0:
-                    System.out.println("Saindo...");
+                    System.out.println("\nSaindo...");
                     break;
                 default:
-                    System.out.println("Opção inválida!");
+                    System.out.println("\nOpção inválida!");
             }
         }
         leitor.close();
